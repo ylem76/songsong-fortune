@@ -4,6 +4,7 @@ import './globals.css';
 import { yclover, gmarket } from './fonts';
 import { SWRegister } from '@/components/SWRegister';
 import clsx from 'clsx';
+import Script from 'next/script';
 
 export const metadata: Metadata = {
   metadataBase: new URL(FORTUNE_SITE_ORIGIN),
@@ -38,6 +39,8 @@ export default function RootLayout({
   return (
     <html lang='ko'>
       <body className={clsx(yclover.className, gmarket.className)}>
+        <Script id='ga4-init' strategy='afterInteractive'>{`window.dataLayer = window.dataLayer || []; window.gtag = function(){window.dataLayer.push(arguments);}; window.gtag('js', new Date()); window.gtag('config', 'G-VGYWFXRX3D');`}</Script>
+        <Script src='https://www.googletagmanager.com/gtag/js?id=G-VGYWFXRX3D' strategy='afterInteractive' />
         <SWRegister />
         {children}
       </body>
