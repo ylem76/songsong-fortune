@@ -23,7 +23,11 @@ export function recordDraw(ilju: Ilju, year: number, month: number, day: number)
     (now.getMonth() + 1 === month && now.getDate() >= day);
   const age = now.getFullYear() - year - Number(!birthdayHasPassed);
   const ageGroup = age < 0 ? '미기록' : AGE_GROUPS[Math.min(Math.floor(age / 10), 8)];
-  const key = KEY_PREFIX + crypto.randomUUID();
+  const id = crypto.randomUUID?.() ?? Array.from(
+    crypto.getRandomValues(new Uint8Array(16)),
+    (byte) => byte.toString(16).padStart(2, '0'),
+  ).join('');
+  const key = KEY_PREFIX + id;
   localStorage.setItem(key, JSON.stringify({ drawnAt, ilju, ageGroup }));
 }
 

@@ -301,20 +301,52 @@ body {
   .fortune-reveal .fortune-ticket, .fortune-reveal .fortune-actions, .fortune-reveal .fortune-stamp { animation: none; }
 }
 
-.fortune-pickup-panel {
+.fortune-kiosk-result .fortune-shell { width: min(100%, 1080px); }
+.fortune-kiosk-result .fortune-result-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(92px, 17vw, 144px);
+  grid-template-columns: minmax(0, 2.1fr) minmax(235px, 1fr);
+  gap: clamp(12px, 2vw, 22px);
+  align-items: stretch;
+}
+
+.fortune-kiosk-result .fortune-ticket {
+  grid-template-columns: minmax(110px, .65fr) minmax(0, 1fr);
+  padding: clamp(24px, 4vw, 44px);
+}
+
+.fortune-pickup-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  gap: 12px;
-  margin-top: 15px;
-  padding: 10px 12px;
+  gap: 14px;
+  padding: clamp(16px, 3vw, 30px);
   border: 1px solid #ad624d60;
   background: #f5ebd7;
-  text-align: left;
+  color: var(--ink);
+  text-align: center;
   line-height: 1.55;
 }
 
-.fortune-pickup-panel h2 { font-weight: 700; font-size: .92rem; margin-bottom: 4px; }
-.fortune-pickup-panel p, .fortune-pickup-panel a { font-size: .78rem; }
+.fortune-reveal .fortune-pickup-panel { animation: fortune-unfold .66s .7s both; }
+.fortune-pickup-panel h2 { font-weight: 700; font-size: clamp(1rem, 2.2vw, 1.35rem); margin-bottom: 5px; }
+.fortune-pickup-panel p, .fortune-pickup-panel a { font-size: .88rem; }
 .fortune-pickup-panel a { text-decoration: underline; text-underline-offset: 4px; }
-.fortune-pickup-panel img { width: 100%; height: auto; }
+.fortune-pickup-panel img { order: -1; width: min(100%, 264px); height: auto; }
+
+.fortune-phone-result .fortune-shell { width: min(100%, 660px); }
+
+@media (max-width: 760px) {
+  .fortune-kiosk-result .fortune-result-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .fortune-kiosk-result .fortune-ticket { grid-template-columns: 1fr; }
+  .fortune-phone-result .fortune-actions { display: grid; grid-template-columns: 1fr; text-align: center; }
+  .fortune-phone-result .fortune-save { min-height: 54px; }
+  .fortune-phone-result .fortune-reset { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fortune-reveal .fortune-pickup-panel { animation: none; }
+}
