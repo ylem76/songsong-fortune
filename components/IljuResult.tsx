@@ -95,7 +95,7 @@ export default function IljuResult({ ilju, onReset }: { ilju: Ilju; onReset?: ()
                 <Image src={getFortuneImage(fortune)} width={614} height={1087} alt={`${fortune} 부적`} unoptimized />
               </div>
               <div className='fortune-ticket-reading'>
-                <p className='fortune-eyebrow'>{FORTUNE_YEAR} 정미년 · {ilju} 일주의 점괘</p>
+                <p className='fortune-eyebrow' style={{ color: colors.title }}>{FORTUNE_YEAR} 정미년 · {ilju} 일주의 점괘</p>
                 <h1
                   id='fortune-result-title'
                   className={`fortune-stamp ${yclover.className}`}

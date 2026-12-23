@@ -101,11 +101,19 @@
   border-color: var(--fortune-accent);
 }
 
-.ticket :global(.fortune-eyebrow) {
-  color: var(--ink);
-  color: color-mix(in srgb, var(--fortune-accent) 55%, black);
-}
-
 .ticket :global(.fortune-ticket-note) {
   border-color: var(--fortune-accent);
+}
+
+.desk:global(.fortune-phone-result) :global(.fortune-ticket) {
+  grid-template-columns: 1fr;
+  text-align: center;
+}
+
+.desk:global(.fortune-phone-result) :global(.fortune-ticket-art img) {
+  width: clamp(120px, 24vw, 180px);
+}
+
+.desk:global(.fortune-phone-result) :global(.fortune-actions) {
+  justify-content: center;
 }
