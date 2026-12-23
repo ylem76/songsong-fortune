@@ -23,7 +23,7 @@ export default function FortunePickup({ ilju }: { ilju: Ilju }) {
     <aside className='fortune-pickup-panel' aria-label='휴대폰으로 운세 받기'>
       <div>
         <h2>내 휴대폰으로 점괘 받기</h2>
-        <p>카메라로 QR을 찍어 점괘를 열고 <strong>이미지 저장</strong>을 누르세요.</p>
+        <p>카메라로 QR을 찍은 뒤 이미지 저장을 눌러 주세요.</p>
         {error && <a href={url} target='_blank' rel='noreferrer'>점괘 주소 열기</a>}
       </div>
       {qr && <Image src={qr} alt='이 점괘를 휴대폰에서 여는 QR 코드' width={160} height={160} unoptimized />}

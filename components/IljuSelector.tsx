@@ -9,6 +9,7 @@ import { recordDraw } from '@/domain/fortune/draw-history';
 import { FORTUNE_YEAR } from '@/domain/fortune/fortune';
 import { calculateIlju } from '@/domain/ilju/ilju.calculate';
 import type { Ilju } from '@/domain/ilju/ilju.types';
+import BirthDatePicker from './BirthDatePicker';
 
 const subscribeToClock = () => () => {};
 const getCurrentYear = () => new Date().getFullYear();
@@ -70,24 +71,24 @@ export default function IljuSelector({ setIlju }: { setIlju: (ilju: Ilju) => voi
               <fieldset>
                 <legend>생년월일 <span>(양력)</span></legend>
                 <div className='fortune-date'>
-                  <select aria-label='출생 연도' value={year} onChange={(e) => updateDate(Number(e.target.value), month)}>
-                    <option value={0}>연도</option>
-                    {Array.from({ length: 101 }, (_, i) => currentYear - i).map((value) => (
-                      <option key={value} value={value}>{value}년</option>
-                    ))}
-                  </select>
-                  <select aria-label='출생 월' value={month} onChange={(e) => updateDate(year, Number(e.target.value))}>
-                    <option value={0}>월</option>
-                    {Array.from({ length: 12 }, (_, i) => i + 1).map((value) => (
-                      <option key={value} value={value}>{value}월</option>
-                    ))}
-                  </select>
-                  <select aria-label='출생 일' value={day} onChange={(e) => setDay(Number(e.target.value))}>
-                    <option value={0}>일</option>
-                    {Array.from({ length: lastDay }, (_, i) => i + 1).map((value) => (
-                      <option key={value} value={value}>{value}일</option>
-                    ))}
-                  </select>
+                  <BirthDatePicker
+                    unit='년'
+                    value={year}
+                    options={Array.from({ length: 101 }, (_, i) => currentYear - i)}
+                    onChange={(value) => updateDate(value, month)}
+                  />
+                  <BirthDatePicker
+                    unit='월'
+                    value={month}
+                    options={Array.from({ length: 12 }, (_, i) => i + 1)}
+                    onChange={(value) => updateDate(year, value)}
+                  />
+                  <BirthDatePicker
+                    unit='일'
+                    value={day}
+                    options={Array.from({ length: lastDay }, (_, i) => i + 1)}
+                    onChange={setDay}
+                  />
                 </div>
               </fieldset>
               <button className='fortune-button fortune-draw' type='submit' disabled={!isValid}>

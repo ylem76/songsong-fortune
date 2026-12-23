@@ -8,7 +8,7 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 npm run start -- --hostname 127.0.0.1
 ```
 
-13인치 iPad를 키오스크로 사용할 때는 준비한 컴퓨터에서 `npm run start -- --hostname 0.0.0.0`로 실행하고, 같은 로컬 Wi-Fi에 연결한 iPad의 Safari에서 `http://컴퓨터의-로컬-IP:3000`을 엽니다. 공유기의 외부 인터넷 연결은 필요하지 않습니다. 이 구성에서는 컴퓨터가 켜져 있어야 합니다.
+13인치 iPad는 가로 방향으로 두고 키오스크로 사용합니다. 이때 준비한 컴퓨터에서 `npm run start -- --hostname 0.0.0.0`로 실행하고, 같은 로컬 Wi-Fi에 연결한 iPad의 Safari에서 `http://컴퓨터의-로컬-IP:3000`을 엽니다. 공유기의 외부 인터넷 연결은 필요하지 않습니다. 이 구성에서는 컴퓨터가 켜져 있어야 합니다.
 
 결과 화면의 QR은 [공개 운세 사이트](https://fortune.songsong.work)의 일주별 점괘 주소를 담습니다. 부스 기기는 인터넷 없이 QR을 만들고, 손님은 모바일 데이터나 Wi-Fi로 점괘를 열어 **이미지 저장**을 눌러 빌드할 때 생성된 PNG를 받습니다. 현장 사용 전에 공개 사이트에도 같은 연도 버전을 배포하세요.
 

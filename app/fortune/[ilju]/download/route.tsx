@@ -34,16 +34,16 @@ export async function GET(_request: Request, { params }: { params: Promise<{ ilj
     (
       <div style={{
         display: 'flex', width: '100%', height: '100%', padding: 34,
-        background: '#192d26', color: '#23392f', fontFamily: 'Gmarket',
+        background: '#dce7aa', color: '#25372a', fontFamily: 'Gmarket',
       }}>
-        <div style={{ display: 'flex', flex: 1, padding: 20, background: '#fbf5e8' }}>
+        <div style={{ display: 'flex', flex: 1, padding: 20, background: '#fffdf4' }}>
           <div style={{
             display: 'flex', flex: 1, flexDirection: 'column', alignItems: 'center',
-            border: '2px solid #ad624d', paddingTop: 31,
+            border: '2px solid #96a080', paddingTop: 31,
           }}>
             <div style={{ display: 'flex', gap: 9, fontSize: 27 }}>{words(`송송 점집 ${FORTUNE_YEAR} 정미년`)}</div>
             <div style={{ display: 'flex', gap: 10, fontSize: 32, marginTop: 22 }}>{words(`${ilju} 일주`)}</div>
-            <div style={{ fontSize: 65, color: '#9b3d2f', marginTop: 5 }}>{fortune}</div>
+            <div style={{ fontSize: 65, color: '#a63b31', marginTop: 5 }}>{fortune}</div>
             {/* ImageResponse embeds the local artwork in the generated PNG. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

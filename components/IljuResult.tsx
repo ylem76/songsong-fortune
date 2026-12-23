@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDownTrayIcon, ArrowUturnLeftIcon, ShareIcon } from '@heroicons/react/24/outline';
 import { yclover } from '@/app/fonts';
-import { FORTUNE_YEAR, getFortuneByIlju, getFortuneImage, getFortunMsgByIlju } from '@/domain/fortune/fortune';
+import { FORTUNE_SITE_ORIGIN, FORTUNE_YEAR, getFortuneByIlju, getFortuneImage, getFortunMsgByIlju } from '@/domain/fortune/fortune';
 import { getResultImageName, getResultImagePath } from '@/domain/fortune/result-image';
 import FortunePickup from './FortunePickup';
 import type { Ilju } from '@/domain/ilju/ilju.types';
@@ -16,6 +16,7 @@ export default function IljuResult({ ilju, onReset }: { ilju: Ilju; onReset?: ()
   const imageName = getResultImageName(ilju, fortune);
   const [shareFile, setShareFile] = useState<File>();
   const [feedback, setFeedback] = useState('');
+  const [showInviteLink, setShowInviteLink] = useState(false);
 
   useEffect(() => {
     if (onReset || !navigator.share || !navigator.canShare || typeof File === 'undefined') return;
@@ -41,6 +42,29 @@ export default function IljuResult({ ilju, onReset }: { ilju: Ilju; onReset?: ()
     }
   }
 
+  async function inviteFriend() {
+    setFeedback('');
+    setShowInviteLink(false);
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: '송송 점집',
+          text: '너도 송송 점집에서 2027년 운세 뽑아 봐!',
+          url: FORTUNE_SITE_ORIGIN,
+        });
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(FORTUNE_SITE_ORIGIN);
+      setFeedback('송송 점집 링크를 복사했어요.');
+    } catch {
+      setShowInviteLink(true);
+    }
+  }
+
   return (
     <main className={`fortune-desk fortune-result-desk ${onReset ? 'fortune-reveal fortune-kiosk-result' : 'fortune-phone-result'}`}>
       <div className='fortune-shell'>
@@ -63,7 +87,7 @@ export default function IljuResult({ ilju, onReset }: { ilju: Ilju; onReset?: ()
               <p className='fortune-eyebrow'>{ilju} 일주의 점괘</p>
               <h1 id='fortune-result-title' className={`fortune-stamp ${yclover.className}`}>{fortune}</h1>
               <p className='fortune-reading'>{getFortunMsgByIlju(ilju)}</p>
-              {onReset && <p className='fortune-ticket-note'>R11 송송문구 부스에서 실물 부적을 받아가세요.</p>}
+              {onReset && <p className='fortune-ticket-note'>J45 송송문구 부스에서 실물 부적을 받아가세요.</p>}
             </div>
           </article>
           {onReset && <FortunePickup ilju={ilju} />}
@@ -77,6 +101,11 @@ export default function IljuResult({ ilju, onReset }: { ilju: Ilju; onReset?: ()
               <ShareIcon aria-hidden='true' /> 이미지 공유
             </button>
           )}
+          {!onReset && (
+            <button className='fortune-button fortune-button-outline' type='button' onClick={inviteFriend}>
+              <ShareIcon aria-hidden='true' /> 친구에게 추천
+            </button>
+          )}
           {onReset ? (
             <button type='button' className='fortune-reset' onClick={onReset}>
               <ArrowUturnLeftIcon aria-hidden='true' /> 다시 뽑기
@@ -85,7 +114,12 @@ export default function IljuResult({ ilju, onReset }: { ilju: Ilju; onReset?: ()
             <Link href='/' className='fortune-reset'>나도 운세 뽑기</Link>
           )}
         </footer>
-        <p className='fortune-feedback' role='status'>{feedback}</p>
+        <p className='fortune-feedback' role='status'>
+          {feedback}
+          {showInviteLink && (
+            <>친구에게 보낼 링크 <a href={FORTUNE_SITE_ORIGIN}>{FORTUNE_SITE_ORIGIN}</a></>
+          )}
+        </p>
       </div>
     </main>
   );
