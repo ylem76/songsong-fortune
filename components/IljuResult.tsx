@@ -111,6 +111,11 @@ export default function IljuResult({ ilju, onReset }: { ilju: Ilju; onReset?: ()
               </button>
             )}
           </footer>
+          {!onReset && (
+            <a href='https://www.instagram.com/songsong.diary/' target='_blank' rel='noopener noreferrer' className='mx-auto block w-fit text-sm underline underline-offset-4' onClick={() => trackEvent('instagram_click', mode)}>
+              송송문구 인스타그램
+            </a>
+          )}
           <p className='fortune-feedback' role='status'>
             {feedback}
             {showInviteLink && (
