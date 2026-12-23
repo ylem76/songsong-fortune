@@ -1,12 +1,13 @@
 'use client';
 
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDownTrayIcon, ArrowUturnLeftIcon, ShareIcon } from '@heroicons/react/24/outline';
 import { yclover } from '@/app/fonts';
 import { FORTUNE_SITE_ORIGIN, FORTUNE_YEAR, getFortuneByIlju, getFortuneImage, getFortuneColors, getFortunMsgByIlju } from '@/domain/fortune/fortune';
 import { getResultImageName, getResultImagePath } from '@/domain/fortune/result-image';
+import { trackEvent } from '@/domain/fortune/analytics';
 import FortunePickup from './FortunePickup';
 import SongsongLogo from './SongsongLogo';
 import theme from './FortuneTheme.module.css';
@@ -20,7 +21,17 @@ export default function IljuResult({ ilju, onReset }: { ilju: Ilju; onReset?: ()
   const [feedback, setFeedback] = useState('');
   const [showInviteLink, setShowInviteLink] = useState(false);
 
+  const mode = onReset ? 'kiosk' : 'phone';
+  const lastView = useRef<string | null>(null);
+  useEffect(() => {
+    const key = mode + ':' + ilju;
+    if (lastView.current === key) return;
+    lastView.current = key;
+    trackEvent('fortune_result_view', mode);
+  }, [ilju, mode]);
+
   async function inviteFriend() {
+    trackEvent('fortune_share', mode);
     setFeedback('');
     setShowInviteLink(false);
     if (navigator.share) {
@@ -85,7 +96,7 @@ export default function IljuResult({ ilju, onReset }: { ilju: Ilju; onReset?: ()
           </div>
           <footer className='fortune-actions'>
             {!onReset && (
-              <a className='fortune-button fortune-save' href={imagePath} download={imageName}>
+              <a className='fortune-button fortune-save' href={imagePath} download={imageName} onClick={() => trackEvent('fortune_save', mode)}>
                 <ArrowDownTrayIcon aria-hidden='true' /> 이미지 저장
               </a>
             )}
@@ -95,7 +106,7 @@ export default function IljuResult({ ilju, onReset }: { ilju: Ilju; onReset?: ()
               </button>
             )}
             {onReset && (
-              <button type='button' className='fortune-reset' onClick={onReset}>
+              <button type='button' className='fortune-reset' onClick={() => { trackEvent('fortune_retry', mode); onReset(); }}>
                 <ArrowUturnLeftIcon aria-hidden='true' /> 다시 뽑기
               </button>
             )}
@@ -107,7 +118,7 @@ export default function IljuResult({ ilju, onReset }: { ilju: Ilju; onReset?: ()
             )}
           </p>
           {onReset ? <SongsongLogo /> : (
-            <Link href='/' className='mx-auto flex w-fit flex-col items-center gap-2 text-sm'>
+            <Link href='/' onClick={() => trackEvent('fortune_retry', mode)} className='mx-auto flex w-fit flex-col items-center gap-2 text-sm'>
               <SongsongLogo />
               <span className='underline underline-offset-4'>다시 뽑기</span>
             </Link>
