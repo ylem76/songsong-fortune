@@ -37,8 +37,8 @@ export default function IljuResult({ ilju, onReset }: { ilju: Ilju; onReset?: ()
     if (navigator.share) {
       try {
         await navigator.share({
-          title: '송송 점집',
-          text: '너도 송송 점집에서 2027년 운세 뽑아 봐!',
+          title: '송송 운세',
+          text: '너도 송송 운세에서 2027년 운세 뽑아 봐!',
           url: FORTUNE_SITE_ORIGIN,
         });
         return;
@@ -48,7 +48,7 @@ export default function IljuResult({ ilju, onReset }: { ilju: Ilju; onReset?: ()
     }
     try {
       await navigator.clipboard.writeText(FORTUNE_SITE_ORIGIN);
-      setFeedback('송송 점집 링크를 복사했어요.');
+      setFeedback('송송 운세 링크를 복사했어요.');
     } catch {
       setShowInviteLink(true);
     }

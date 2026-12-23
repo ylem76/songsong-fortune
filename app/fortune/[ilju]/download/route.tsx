@@ -45,7 +45,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ ilj
             display: 'flex', flex: 1, flexDirection: 'column', alignItems: 'center',
             border: `2px solid ${colors.accent}`, paddingTop: 31,
           }}>
-            <div style={{ display: 'flex', gap: 9, fontSize: 27 }}>{words(`송송 점집 ${FORTUNE_YEAR} 정미년`)}</div>
+            <div style={{ display: 'flex', gap: 9, fontSize: 27 }}>{words(`송송 운세 ${FORTUNE_YEAR} 정미년`)}</div>
             <div style={{ display: 'flex', gap: 10, color: colors.title, fontSize: 32, marginTop: 22 }}>{words(`${ilju} 일주`)}</div>
             <div style={{ fontFamily: 'YClover', fontWeight: 700, fontSize: 65, color: colors.title, marginTop: 5 }}>{fortune}</div>
             {/* ImageResponse embeds the local artwork in the generated PNG. */}

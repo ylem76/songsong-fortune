@@ -44,7 +44,7 @@ export default function IljuSelector({ setIlju }: { setIlju: (ilju: Ilju) => voi
             <span className='fortune-orbit' aria-hidden='true' />
             <Image
               src='/images/intro.png'
-              alt='네잎클로버를 들고 손님을 맞이하는 송송 점집 캐릭터'
+              alt='네잎클로버를 들고 손님을 맞이하는 송송 운세 캐릭터'
               width={1262}
               height={1313}
               priority
@@ -53,7 +53,7 @@ export default function IljuSelector({ setIlju }: { setIlju: (ilju: Ilju) => voi
           </div>
           <div className='fortune-intake'>
             <p className='fortune-eyebrow'>{FORTUNE_YEAR} 정미년 운세</p>
-            <h1 className={yclover.className}>송송 점집</h1>
+            <h1 className={yclover.className}>송송 운세</h1>
             <form
               onSubmit={(event) => {
                 event.preventDefault();
