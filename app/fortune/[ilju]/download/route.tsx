@@ -31,7 +31,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ ilj
     readFile(join(process.cwd(), 'public', getFortuneImage(fortune))),
     readFile(join(process.cwd(), 'public/songsong-wordmark-cream.svg')),
   ]);
-  const logoBase64 = Buffer.from(logo.toString('utf8').replace('#f0dec0', '#ffffff')).toString('base64');
+  const logoBase64 = Buffer.from(logo.toString('utf8').replace('#f0dec0', colors.title)).toString('base64');
   const filename = encodeURIComponent(getResultImageName(ilju, fortune));
 
   return new ImageResponse(
@@ -69,7 +69,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ ilj
             </div>
             <div style={{
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              width: 156, height: 48, borderRadius: 8, background: colors.title,
+              width: 116, height: 48,
               marginTop: 'auto', marginBottom: 30,
             }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -105,8 +105,12 @@
   border-color: var(--fortune-accent);
 }
 
+.desk:global(.fortune-phone-result) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .desk:global(.fortune-phone-result) :global(.fortune-ticket) {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   text-align: center;
 }
 
@@ -116,4 +120,28 @@
 
 .desk:global(.fortune-phone-result) :global(.fortune-actions) {
   justify-content: center;
+}
+
+@media (max-width: 640px), (pointer: coarse) and (orientation: portrait) {
+  .desk:global(.fortune-phone-result) {
+    padding-inline: 10px;
+  }
+
+  .desk:global(.fortune-phone-result) :global(.fortune-shell) {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .desk:global(.fortune-phone-result) :global(.fortune-ticket) {
+    padding-inline: 16px;
+  }
+
+  .desk:global(.fortune-phone-result) :global(.fortune-actions) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .desk:global(.fortune-phone-result) :global(.fortune-save) {
+    min-height: 56px;
+  }
 }

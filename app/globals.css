@@ -249,7 +249,6 @@ body {
 
 .fortune-phone-result { align-items: start; }
 .fortune-phone-result .fortune-shell { width: min(100%, 660px); }
-.fortune-phone-result .fortune-ticket-art img { transform: rotate(-3deg); }
 
 @media (max-width: 760px) {
   .fortune-kiosk-result .fortune-result-layout { grid-template-columns: 1fr; }
