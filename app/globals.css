@@ -237,7 +237,7 @@ body {
   box-shadow: 0 9px 24px #162b1f75;
 }
 
-.fortune-kiosk-result .fortune-actions { justify-content: space-between; }
+.fortune-kiosk-result .fortune-actions { justify-content: flex-end; }
 .fortune-kiosk-result .fortune-reset {
   padding: 12px 22px;
   background: var(--lime);

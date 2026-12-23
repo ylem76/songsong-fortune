@@ -145,3 +145,21 @@
     min-height: 56px;
   }
 }
+
+@media (orientation: landscape) and (min-width: 900px) {
+  .desk:global(.fortune-kiosk-result) :global(.fortune-shell) {
+    width: min(100%, 1260px);
+  }
+
+  .desk:global(.fortune-kiosk-result) :global(.fortune-result-layout) {
+    min-height: min(58svh, 620px);
+  }
+
+  .desk:global(.fortune-kiosk-result) :global(.fortune-ticket-art img) {
+    width: min(100%, 255px);
+  }
+
+  .desk:global(.fortune-kiosk-result) :global(.fortune-pickup-panel img) {
+    width: min(100%, 310px);
+  }
+}

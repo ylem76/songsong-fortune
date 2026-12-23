@@ -84,9 +84,11 @@ export default function IljuResult({ ilju, onReset }: { ilju: Ilju; onReset?: ()
             {onReset && <FortunePickup ilju={ilju} />}
           </div>
           <footer className='fortune-actions'>
-            <a className='fortune-button fortune-save' href={imagePath} download={imageName}>
-              <ArrowDownTrayIcon aria-hidden='true' /> 이미지 저장
-            </a>
+            {!onReset && (
+              <a className='fortune-button fortune-save' href={imagePath} download={imageName}>
+                <ArrowDownTrayIcon aria-hidden='true' /> 이미지 저장
+              </a>
+            )}
             {!onReset && (
               <button className='fortune-button fortune-button-outline' type='button' onClick={inviteFriend}>
                 <ShareIcon aria-hidden='true' /> 친구에게 추천
