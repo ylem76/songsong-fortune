@@ -35,27 +35,10 @@ body {
   display: grid;
   align-items: center;
   padding: clamp(20px, 5vw, 64px) clamp(16px, 5vw, 64px);
-  background: radial-gradient(ellipse at 45% 25%, #fbf8e4, #e7ebcf 75%);
-  color: var(--ink);
   font-family: inherit;
 }
 
 .fortune-shell { width: min(100%, 1080px); margin-inline: auto; }
-
-.fortune-masthead {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
-  padding: 0 2px 13px;
-  border-bottom: 1px solid #79866570;
-  color: var(--ink);
-  font-size: .84rem;
-  font-weight: 700;
-}
-
-.fortune-masthead a { text-underline-offset: 4px; text-decoration: underline; }
 
 .fortune-spread {
   display: grid;
@@ -138,14 +121,11 @@ body {
   padding: 10px 16px;
   border: 1px solid transparent;
   border-radius: 999px;
-  background: var(--ink);
-  color: var(--paper);
   cursor: pointer;
   font-weight: 700;
   transition: background-color .2s ease;
 }
 
-.fortune-button:hover:not(:disabled) { background: #3b503b; }
 .fortune-button:disabled { cursor: default; opacity: .55; }
 .fortune-button svg, .fortune-reset svg { width: 19px; height: 19px; flex: none; }
 
@@ -153,11 +133,8 @@ body {
   width: 100%;
   margin-top: 17px;
   min-height: 54px;
-  background: var(--seal);
-  color: #fff9ef;
 }
 
-.fortune-draw:hover:not(:disabled) { background: #7c3125; }
 .fortune-error { margin-top: 10px; color: var(--seal); font-size: .85rem; }
 
 .fortune-desk :focus-visible { outline: 3px solid #e29554; outline-offset: 3px; }
@@ -187,7 +164,6 @@ body {
   padding: .05em .2em .09em;
   border: 3px double currentColor;
   border-radius: 3px;
-  color: var(--seal);
   font-size: clamp(2.4rem, 6vw, 4.2rem);
   font-weight: 700;
   line-height: 1.15;
@@ -205,83 +181,10 @@ body {
 .fortune-ticket-note { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 12px; color: #5b6556; font-size: .8rem; }
 
 .fortune-actions { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin-top: 17px; }
-.fortune-button-outline { background: transparent; color: var(--ink); border-color: #9fa989; }
-.fortune-button-outline:hover:not(:disabled) { background: #e0e9bb; }
-.fortune-reset { display: inline-flex; gap: 6px; align-items: center; padding: 10px; color: var(--ink); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
-.fortune-feedback { margin-top: 8px; color: var(--ink); font-size: .84rem; }
+.fortune-reset { display: inline-flex; gap: 6px; align-items: center; padding: 10px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.fortune-feedback { margin-top: 8px; font-size: .84rem; }
 .fortune-feedback:empty { margin-top: 0; }
 .fortune-feedback a { text-decoration: underline; text-underline-offset: 3px; }
-
-.fortune-ritual {
-  position: absolute;
-  inset: 65px 0 0;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  z-index: 1;
-  pointer-events: none;
-  animation: fortune-fade 1.05s both;
-}
-
-.fortune-pouch {
-  display: grid;
-  place-items: center;
-  position: relative;
-  z-index: 1;
-  width: 98px;
-  height: 93px;
-  border: 2px solid #d99c68;
-  border-radius: 42% 42% 48% 48%;
-  background: #943d32;
-  color: #fce3a4;
-  font-family: serif;
-  font-size: 36px;
-  box-shadow: inset 0 7px #a94e41, 0 5px 22px #141f18;
-  animation: fortune-shake .56s both;
-}
-
-.fortune-pouch::after {
-  content: '';
-  position: absolute;
-  top: 5px;
-  left: 15%;
-  right: 15%;
-  border-top: 3px double #f3cb81;
-}
-
-.fortune-fold {
-  position: absolute;
-  width: 48px;
-  height: 72px;
-  border: 1px solid #cbb899;
-  background: linear-gradient(145deg, #fdf5db 49%, #d9c8a2 50%, #f6e6c4 54%);
-  animation: fortune-lift 1.05s both;
-}
-
-.fortune-reveal .fortune-ticket, .fortune-reveal .fortune-actions { animation: fortune-unfold .66s .7s both; }
-.fortune-reveal .fortune-stamp { animation: fortune-stamp .39s 1.09s both; }
-
-@keyframes fortune-shake {
-  0%, 100% { transform: rotate(0); }
-  24%, 68% { transform: rotate(-12deg); }
-  48%, 85% { transform: rotate(10deg); }
-}
-@keyframes fortune-lift {
-  0%, 42% { transform: translateY(12px) rotate(-6deg); opacity: 0; }
-  75%, 100% { transform: translateY(-100px) rotate(7deg); opacity: 1; }
-}
-@keyframes fortune-fade {
-  0%, 72% { opacity: 1; }
-  100% { opacity: 0; visibility: hidden; }
-}
-@keyframes fortune-unfold {
-  from { opacity: 0; clip-path: inset(47% 0); transform: translateY(18px); }
-  to { opacity: 1; clip-path: inset(0); transform: translateY(0); }
-}
-@keyframes fortune-stamp {
-  0% { opacity: 0; transform: scale(1.45) rotate(-9deg); }
-  100% { opacity: 1; transform: scale(1) rotate(-4deg); }
-}
 
 @media (max-width: 640px) {
   .fortune-spread, .fortune-ticket { grid-template-columns: 1fr; }
@@ -292,11 +195,6 @@ body {
   .fortune-ticket { text-align: center; padding: 27px 22px; }
   .fortune-ticket-art img { width: 110px; }
   .fortune-actions { justify-content: center; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fortune-ritual { display: none; }
-  .fortune-reveal .fortune-ticket, .fortune-reveal .fortune-actions, .fortune-reveal .fortune-stamp { animation: none; }
 }
 
 .fortune-kiosk-result .fortune-shell { width: min(100%, 1080px); }
@@ -328,7 +226,6 @@ body {
   line-height: 1.55;
 }
 
-.fortune-reveal .fortune-pickup-panel { animation: fortune-unfold .66s .7s both; }
 .fortune-pickup-panel h2 { font-weight: 700; font-size: clamp(1rem, 2.2vw, 1.35rem); margin-bottom: 5px; }
 .fortune-pickup-panel p, .fortune-pickup-panel a { font-size: .88rem; }
 .fortune-pickup-panel a { text-decoration: underline; text-underline-offset: 4px; }
@@ -341,11 +238,10 @@ body {
 }
 
 .fortune-kiosk-result .fortune-actions { justify-content: space-between; }
-.fortune-kiosk-result .fortune-save { color: var(--ink); border-color: #9fa989; background: transparent; }
-.fortune-kiosk-result .fortune-save:hover:not(:disabled) { background: #e0e9bb; }
 .fortune-kiosk-result .fortune-reset {
   padding: 12px 22px;
   background: var(--lime);
+  color: var(--ink);
   border-radius: 999px;
   text-decoration: none;
   font-weight: 700;
@@ -367,9 +263,6 @@ body {
   .fortune-phone-result .fortune-reset { justify-content: center; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .fortune-reveal .fortune-pickup-panel { animation: none; }
-}
 
 @media (orientation: landscape) and (min-width: 900px) {
   .fortune-desk:not(.fortune-phone-result) .fortune-shell { width: min(100%, 1160px); }

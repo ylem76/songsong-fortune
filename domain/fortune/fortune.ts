@@ -101,3 +101,15 @@ export function getFortunMsgByIlju(ilju: Ilju): string {
 export function getFortuneImage(fortune: FortuneKind): string {
   return fortuneImageJson[fortune];
 }
+
+const fortuneColors: Record<FortuneKind, { title: string; accent: string }> = {
+  직업운: { title: '#5b6954', accent: '#98bb7f' },
+  재물운: { title: '#4e6465', accent: '#dbb574' },
+  친구운: { title: '#583f3f', accent: '#7c5436' },
+  애정운: { title: '#d861a0', accent: '#e5b8ce' },
+  휴식운: { title: '#3377a9', accent: '#a7cc86' },
+};
+
+export function getFortuneColors(fortune: FortuneKind) {
+  return fortuneColors[fortune];
+}

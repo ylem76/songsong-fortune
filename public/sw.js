@@ -2,6 +2,7 @@ const CACHE_NAME = 'songsong-v1';
 
 const PRECACHE_IMAGES = [
   '/images/intro.png',
+  '/images/fortune-pouch.webp',
   '/images/money.png',
   '/images/work.png',
   '/images/love.png',

@@ -2,7 +2,6 @@
 
 import { useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
 import { yclover } from '@/app/fonts';
 import { recordDraw } from '@/domain/fortune/draw-history';
@@ -10,6 +9,8 @@ import { FORTUNE_YEAR } from '@/domain/fortune/fortune';
 import { calculateIlju } from '@/domain/ilju/ilju.calculate';
 import type { Ilju } from '@/domain/ilju/ilju.types';
 import BirthDatePicker from './BirthDatePicker';
+import SongsongLogo from './SongsongLogo';
+import theme from './FortuneTheme.module.css';
 
 const subscribeToClock = () => () => {};
 const getCurrentYear = () => new Date().getFullYear();
@@ -35,18 +36,15 @@ export default function IljuSelector({ setIlju }: { setIlju: (ilju: Ilju) => voi
   }
 
   return (
-    <main className='fortune-desk'>
+    <main className={`fortune-desk ${theme.desk}`}>
+      <link rel='preload' as='image' href='/images/fortune-pouch.webp' />
       <div className='fortune-shell'>
-        <header className='fortune-masthead'>
-          <span>송송문구</span>
-          <Link href='/stats'>운세 뽑기 통계</Link>
-        </header>
         <section className='fortune-spread'>
           <div className='fortune-illustration'>
             <span className='fortune-orbit' aria-hidden='true' />
             <Image
               src='/images/intro.png'
-              alt='클로버를 들고 손님을 맞이하는 송송 점집 캐릭터'
+              alt='네잎클로버를 들고 손님을 맞이하는 송송 점집 캐릭터'
               width={1262}
               height={1313}
               priority
@@ -98,6 +96,7 @@ export default function IljuSelector({ setIlju }: { setIlju: (ilju: Ilju) => voi
             </form>
           </div>
         </section>
+        <SongsongLogo />
       </div>
     </main>
   );

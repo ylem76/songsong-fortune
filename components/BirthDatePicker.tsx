@@ -30,24 +30,7 @@ export default function BirthDatePicker({
   const list = useRef<HTMLDivElement>(null);
   const pressedBackdrop = useRef(false);
   const label = labelByUnit[unit];
-  const decades = unit === '년'
-    ? Array.from(new Set(options.map((year) => Math.floor(year / 10) * 10)))
-    : [];
-  const groups = decades.length
-    ? decades.map((decade) => ({
-      decade,
-      values: options.filter((year) => year >= decade && year < decade + 10),
-    }))
-    : [{ decade: undefined, values: options }];
-
-  function jumpToDecade(decade: number, moveFocus: boolean) {
-    const section = list.current?.querySelector<HTMLElement>(`[data-decade="${decade}"]`);
-    if (!section) return;
-
-    if (moveFocus) section.focus({ preventScroll: true });
-    list.current?.scrollTo({ top: section.offsetTop });
-  }
-
+  const leadingSlots = unit === '년' && options.length ? 4 - (options[0] % 5) : 0;
   return (
     <>
       <button
@@ -58,7 +41,8 @@ export default function BirthDatePicker({
         onClick={() => {
           dialog.current?.showModal();
           title.current?.focus();
-          if (decades.length) jumpToDecade(Math.floor((value || options[0]) / 10) * 10, false);
+          const selected = list.current?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+          list.current?.scrollTo({ top: selected?.offsetTop ?? 0 });
         }}>
         {value ? `${value}${unit}` : label} <ChevronDownIcon aria-hidden='true' width={14} height={14} />
       </button>
@@ -77,35 +61,24 @@ export default function BirthDatePicker({
             <XMarkIcon aria-hidden='true' width={18} height={18} />
           </button>
         </div>
-        {decades.length > 0 && (
-          <nav className={styles.jumps} aria-label='연대로 이동'>
-            {decades.map((decade) => (
-              <button type='button' key={decade} onClick={() => jumpToDecade(decade, true)}>
-                {decade}년대
+        <div ref={list} className={styles.list}>
+          <div className={styles.grid}>
+            {Array.from({ length: leadingSlots }, (_, index) => (
+              <span key={`empty-${index}`} aria-hidden='true' />
+            ))}
+            {options.map((option) => (
+              <button
+                key={option}
+                type='button'
+                aria-pressed={value === option}
+                onClick={() => {
+                  onChange(option);
+                  dialog.current?.close();
+                }}>
+                {option}{unit}
               </button>
             ))}
-          </nav>
-        )}
-        <div ref={list} className={styles.list}>
-          {groups.map(({ decade, values }) => (
-            <div key={decade ?? unit} data-decade={decade} tabIndex={decade === undefined ? undefined : -1}>
-              {decade !== undefined && <h3>{decade}년대</h3>}
-              <div className={styles.grid}>
-                {values.map((option) => (
-                  <button
-                    key={option}
-                    type='button'
-                    aria-pressed={value === option}
-                    onClick={() => {
-                      onChange(option);
-                      dialog.current?.close();
-                    }}>
-                    {option}{unit}
-                  </button>
-                ))}
-              </div>
-            </div>
-          ))}
+          </div>
         </div>
       </dialog>
     </>

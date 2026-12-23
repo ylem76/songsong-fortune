@@ -1,0 +1,111 @@
+.desk:global(.fortune-desk) {
+  --light-brand: #f0dec0;
+  --draw-duration: .92s;
+  background: radial-gradient(ellipse at top, #314c3d, #192d26 65%);
+  color: var(--paper);
+}
+
+.desk :global(.fortune-button) {
+  background: #f2deba;
+  color: var(--ink);
+}
+
+.desk :global(.fortune-button:hover:not(:disabled)) { background: #fff1d6; }
+
+.desk :global(.fortune-draw) {
+  background: var(--seal);
+  color: #fff9ef;
+}
+
+.desk :global(.fortune-draw:hover:not(:disabled)) { background: #7c3125; }
+
+.desk :global(.fortune-button-outline),
+.desk:global(.fortune-kiosk-result) :global(.fortune-save) {
+  background: transparent;
+  border-color: #d8b98199;
+  color: var(--paper);
+}
+
+.desk :global(.fortune-button-outline:hover:not(:disabled)),
+.desk:global(.fortune-kiosk-result) :global(.fortune-save:hover:not(:disabled)) {
+  background: #3b5142;
+}
+
+.desk :global(.fortune-reset) { color: var(--paper); }
+.desk:global(.fortune-kiosk-result) :global(.fortune-reset) { color: var(--ink); }
+.desk :global(.fortune-feedback) { color: var(--light-brand); }
+
+.pouchStage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  animation: pouch-stage var(--draw-duration) step-end both;
+}
+
+.pouch,
+.fortuneSlip { grid-area: 1 / 1; }
+
+.pouch {
+  z-index: 1;
+  width: clamp(112px, 16vw, 168px);
+  height: auto;
+  transform-origin: 50% 35%;
+  animation: shake-pouch var(--draw-duration) ease-in-out both;
+}
+
+.fortuneSlip {
+  width: clamp(30px, 4vw, 48px);
+  aspect-ratio: 3 / 4;
+  border: 1px solid #d5bd8c;
+  border-radius: 3px;
+  background: linear-gradient(to bottom, #fff9ee 49%, #ebd9b7 50%, #f7e9cd 54%);
+  box-shadow: 0 3px 9px #111e18a0;
+  animation: draw-slip var(--draw-duration) ease-out both;
+}
+
+.waitingResult { animation: show-result var(--draw-duration) step-end both; }
+
+@keyframes pouch-stage {
+  from { visibility: visible; }
+  to { visibility: hidden; }
+}
+
+@keyframes show-result {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}
+
+@keyframes shake-pouch {
+  0% { transform: translateY(7px) scale(.9); }
+  18% { transform: translateY(0) rotate(-8deg); }
+  34% { transform: rotate(7deg); }
+  47% { transform: rotate(-4deg); }
+  60%, 100% { transform: rotate(0); }
+}
+
+@keyframes draw-slip {
+  0%, 46% { opacity: 0; transform: translateY(-5px) rotate(-6deg); }
+  53% { opacity: 1; }
+  88%, 100% { opacity: 1; transform: translateY(clamp(-112px, -11vw, -72px)) rotate(8deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pouchStage { display: none; }
+  .waitingResult { animation: none; }
+}
+
+.ticket:global(.fortune-ticket)::before {
+  border-color: var(--fortune-accent);
+}
+
+.ticket :global(.fortune-eyebrow) {
+  color: var(--ink);
+  color: color-mix(in srgb, var(--fortune-accent) 55%, black);
+}
+
+.ticket :global(.fortune-ticket-note) {
+  border-color: var(--fortune-accent);
+}
