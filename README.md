@@ -1,5 +1,17 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## 인터넷 없이 운영하기
+
+행사 전에 운영할 기기에서 `npm ci`와 `npm run build -- --webpack`를 실행합니다. 현장에서는 아래 명령을 실행하고 부스 기기에서 [운세 화면](http://127.0.0.1:3000)을 엽니다.
+
+```bash
+npm run start -- --hostname 127.0.0.1
+```
+
+결과 화면의 QR은 [공개 운세 사이트](https://fortune.songsong.work)의 일주별 점괘 주소를 담습니다. 부스 기기는 인터넷 없이 QR을 만들고, 손님은 모바일 데이터나 Wi-Fi로 점괘를 열어 **이미지 저장**을 누릅니다. 현장 사용 전에 공개 사이트에도 같은 연도 버전을 배포하세요.
+
+운세를 뽑으면 조회 시각, 일주, 방문 당일 만 나이 기준 연령대가 현재 브라우저에 저장됩니다. 생년월일 원본은 기록에 포함하지 않습니다. 같은 주소와 브라우저 프로필을 계속 사용하고, [통계 화면](http://127.0.0.1:3000/stats)의 **CSV 백업**으로 전체 기록을 파일에 보관하세요. 화면의 시각은 기기 현지 시각이며 CSV는 UTC를 사용합니다. 브라우저의 사이트 데이터를 지우면 저장된 기록도 지워집니다.
+
 ## Getting Started
 
 First, run the development server:

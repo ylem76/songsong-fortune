@@ -1,16 +1,14 @@
 'use client';
+
+import { useState } from 'react';
 import IljuResult from '@/components/IljuResult';
 import IljuSelector from '@/components/IljuSelector';
-import { Ilju } from '@/domain/ilju/ilju.types';
-import { useState } from 'react';
+import type { Ilju } from '@/domain/ilju/ilju.types';
 
 export default function Home() {
-  const [ilju, setIlju] = useState<Ilju | ''>('');
+  const [ilju, setIlju] = useState<Ilju>();
 
-  return (
-    <>
-      {!ilju && <IljuSelector setIlju={setIlju} />}
-      {ilju && <IljuResult ilju={ilju} setIlju={setIlju} />}
-    </>
-  );
+  return ilju
+    ? <IljuResult ilju={ilju} onReset={() => setIlju(undefined)} />
+    : <IljuSelector setIlju={setIlju} />;
 }

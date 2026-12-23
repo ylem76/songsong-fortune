@@ -24,3 +24,297 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.fortune-desk {
+  --desk: #192d26;
+  --paper: #fbf5e8;
+  --ink: #23392f;
+  --seal: #983e30;
+  --gold: #d8b981;
+  min-height: 100svh;
+  padding: clamp(18px, 4vw, 48px) clamp(16px, 5vw, 64px);
+  background: radial-gradient(ellipse at top, #314c3d, var(--desk) 65%);
+  color: var(--paper);
+  font-family: inherit;
+}
+
+.fortune-shell { width: min(100%, 1080px); margin-inline: auto; }
+
+.fortune-masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 0 2px 14px;
+  border-bottom: 1px solid #d8b98166;
+  color: #f0dec0;
+  font-size: .88rem;
+}
+
+.fortune-masthead a { text-underline-offset: 4px; text-decoration: underline; }
+
+.fortune-spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--paper);
+  border: 1px solid #d7bf94;
+  color: var(--ink);
+  box-shadow: 0 20px 70px #10191470;
+}
+
+.fortune-illustration {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 32px;
+  background: radial-gradient(ellipse, #d8e0bd, #adc39e);
+  border-right: 1px solid #a8af84;
+}
+
+.fortune-orbit {
+  position: absolute;
+  z-index: -1;
+  width: 80%;
+  aspect-ratio: 1;
+  border: 1px solid #49614d63;
+  border-radius: 50%;
+  box-shadow: 0 0 0 14px #f9f0d442, 0 0 0 15px #49614d39;
+}
+
+.fortune-illustration img {
+  width: min(100%, 410px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 9px 12px #343b372e);
+}
+
+.fortune-intake {
+  position: relative;
+  padding: clamp(30px, 6vw, 74px) clamp(22px, 5vw, 60px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.fortune-intake::before,
+.fortune-ticket::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid #ad624d60;
+  pointer-events: none;
+}
+
+.fortune-eyebrow { color: var(--seal); font-size: .88rem; font-weight: 700; letter-spacing: .08em; }
+
+.fortune-intake h1 {
+  margin: .1em 0 .46em;
+  font-size: clamp(3.4rem, 7vw, 6rem);
+  line-height: 1.14;
+  font-weight: 700;
+  letter-spacing: -.04em;
+}
+
+.fortune-intake legend { margin-bottom: 9px; font-weight: 700; font-size: .95rem; }
+.fortune-intake legend span { font-weight: 500; font-size: .82rem; color: #5b6556; }
+
+.fortune-date { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 8px; }
+
+.fortune-date select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 7px;
+  border: 1px solid #948769;
+  border-radius: 4px;
+  background: #fffaf1;
+  color: var(--ink);
+  font-size: clamp(.78rem, 2.4vw, .97rem);
+}
+
+.fortune-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: #f2deba;
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 700;
+  transition: background-color .2s ease;
+}
+
+.fortune-button:hover:not(:disabled) { background: #fff1d6; }
+.fortune-button:disabled { cursor: default; opacity: .55; }
+.fortune-button svg, .fortune-reset svg { width: 19px; height: 19px; flex: none; }
+
+.fortune-draw {
+  width: 100%;
+  margin-top: 17px;
+  min-height: 54px;
+  background: var(--seal);
+  color: #fff9ef;
+}
+
+.fortune-draw:hover:not(:disabled) { background: #7c3125; }
+.fortune-error { margin-top: 10px; color: var(--seal); font-size: .85rem; }
+
+.fortune-desk :focus-visible { outline: 3px solid #e29554; outline-offset: 3px; }
+
+.fortune-result-desk .fortune-shell { width: min(100%, 850px); position: relative; }
+
+.fortune-ticket {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(160px, .8fr) 1.2fr;
+  align-items: center;
+  gap: clamp(15px, 4vw, 45px);
+  padding: clamp(30px, 6vw, 58px);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 17px 60px #0b1b14a6;
+}
+
+.fortune-ticket-art { display: grid; place-items: center; }
+.fortune-ticket-art img { width: min(100%, 210px); height: auto; filter: drop-shadow(0 8px 10px #37281439); }
+
+.fortune-stamp {
+  display: inline-block;
+  margin: 12px 0 22px;
+  padding: .05em .2em .09em;
+  border: 3px double currentColor;
+  border-radius: 3px;
+  color: var(--seal);
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  transform: rotate(-4deg);
+}
+
+.fortune-reading {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+  line-height: 1.75;
+  font-size: clamp(.94rem, 2.15vw, 1.09rem);
+}
+
+.fortune-ticket-note { border-top: 1px solid #ad624d60; margin-top: 20px; padding-top: 12px; color: #5b6556; font-size: .8rem; }
+
+.fortune-actions { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin-top: 17px; }
+.fortune-button-outline { background: transparent; color: var(--paper); border-color: #d8b98199; }
+.fortune-button-outline:hover:not(:disabled) { background: #3b5142; }
+.fortune-reset { display: inline-flex; gap: 6px; align-items: center; padding: 10px; color: var(--paper); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.fortune-feedback { margin-top: 8px; color: #f0dec0; font-size: .84rem; }
+.fortune-feedback:empty { margin-top: 0; }
+
+.fortune-ritual {
+  position: absolute;
+  inset: 65px 0 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  z-index: 1;
+  pointer-events: none;
+  animation: fortune-fade 1.05s both;
+}
+
+.fortune-pouch {
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 1;
+  width: 98px;
+  height: 93px;
+  border: 2px solid #d99c68;
+  border-radius: 42% 42% 48% 48%;
+  background: #943d32;
+  color: #fce3a4;
+  font-family: serif;
+  font-size: 36px;
+  box-shadow: inset 0 7px #a94e41, 0 5px 22px #141f18;
+  animation: fortune-shake .56s both;
+}
+
+.fortune-pouch::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 15%;
+  right: 15%;
+  border-top: 3px double #f3cb81;
+}
+
+.fortune-fold {
+  position: absolute;
+  width: 48px;
+  height: 72px;
+  border: 1px solid #cbb899;
+  background: linear-gradient(145deg, #fdf5db 49%, #d9c8a2 50%, #f6e6c4 54%);
+  animation: fortune-lift 1.05s both;
+}
+
+.fortune-reveal .fortune-ticket, .fortune-reveal .fortune-actions { animation: fortune-unfold .66s .7s both; }
+.fortune-reveal .fortune-stamp { animation: fortune-stamp .39s 1.09s both; }
+
+@keyframes fortune-shake {
+  0%, 100% { transform: rotate(0); }
+  24%, 68% { transform: rotate(-12deg); }
+  48%, 85% { transform: rotate(10deg); }
+}
+@keyframes fortune-lift {
+  0%, 42% { transform: translateY(12px) rotate(-6deg); opacity: 0; }
+  75%, 100% { transform: translateY(-100px) rotate(7deg); opacity: 1; }
+}
+@keyframes fortune-fade {
+  0%, 72% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+@keyframes fortune-unfold {
+  from { opacity: 0; clip-path: inset(47% 0); transform: translateY(18px); }
+  to { opacity: 1; clip-path: inset(0); transform: translateY(0); }
+}
+@keyframes fortune-stamp {
+  0% { opacity: 0; transform: scale(1.45) rotate(-9deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-4deg); }
+}
+
+@media (max-width: 640px) {
+  .fortune-spread, .fortune-ticket { grid-template-columns: 1fr; }
+  .fortune-illustration { border-right: 0; border-bottom: 1px solid #a8af84; padding: 14px; }
+  .fortune-illustration img { width: min(62%, 220px); }
+  .fortune-orbit { width: min(60%, 215px); }
+  .fortune-ticket { text-align: center; padding: 27px 22px; }
+  .fortune-ticket-art img { width: 110px; }
+  .fortune-actions { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fortune-ritual { display: none; }
+  .fortune-reveal .fortune-ticket, .fortune-reveal .fortune-actions, .fortune-reveal .fortune-stamp { animation: none; }
+}
+
+.fortune-pickup-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(92px, 17vw, 144px);
+  align-items: center;
+  gap: 12px;
+  margin-top: 15px;
+  padding: 10px 12px;
+  border: 1px solid #ad624d60;
+  background: #f5ebd7;
+  text-align: left;
+  line-height: 1.55;
+}
+
+.fortune-pickup-panel h2 { font-weight: 700; font-size: .92rem; margin-bottom: 4px; }
+.fortune-pickup-panel p, .fortune-pickup-panel a { font-size: .78rem; }
+.fortune-pickup-panel a { text-decoration: underline; text-underline-offset: 4px; }
+.fortune-pickup-panel img { width: 100%; height: auto; }

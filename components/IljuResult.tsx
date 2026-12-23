@@ -1,107 +1,111 @@
 'use client';
 
-import { yclover } from '@/app/fonts';
-import {
-  getFortuneByIlju,
-  getFortuneImage,
-  getFortunMsgByIlju,
-} from '@/domain/fortune/fortune';
-import { Ilju } from '@/domain/ilju/ilju.types';
-import clsx from 'clsx';
-import { MegaphoneIcon, ArrowUturnLeftIcon } from '@heroicons/react/24/outline';
+import { useEffect, useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowDownTrayIcon, ArrowUturnLeftIcon, ShareIcon } from '@heroicons/react/24/outline';
+import { gmarket, yclover } from '@/app/fonts';
+import { FORTUNE_YEAR, getFortuneByIlju, getFortuneImage, getFortunMsgByIlju } from '@/domain/fortune/fortune';
+import { createResultImage, downloadResultImage } from '@/domain/fortune/result-image';
+import FortunePickup from './FortunePickup';
+import type { Ilju } from '@/domain/ilju/ilju.types';
 
 export default function IljuResult({
   ilju,
-  setIlju,
+  onReset,
 }: {
-  ilju: Ilju | '';
-  setIlju: (ilju: Ilju | '') => void;
+  ilju: Ilju;
+  onReset?: () => void;
 }) {
-  if (ilju === '') return;
   const fortune = getFortuneByIlju(ilju);
-  const fortuneImg = getFortuneImage(fortune);
-  console.log('fortuneImg', fortuneImg);
-  const fortuneMessage = getFortunMsgByIlju(ilju);
+  const artworkUrl = getFortuneImage(fortune);
+  const message = getFortunMsgByIlju(ilju);
+  const [file, setFile] = useState<File>();
+  const [imageError, setImageError] = useState(false);
+  const [feedback, setFeedback] = useState('');
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    createResultImage({ ilju, fortune, message, artworkUrl, fontFamily: gmarket.style.fontFamily })
+      .then((image) => { if (active) setFile(image); })
+      .catch(() => { if (active) setImageError(true); });
+
+    return () => { active = false; };
+  }, [ilju, fortune, message, artworkUrl, attempt]);
+
+  async function shareImage() {
+    if (!file) return;
+    const data = { files: [file] };
+    if (!navigator.share || !navigator.canShare?.(data)) {
+      downloadResultImage(file);
+      setFeedback('이미지를 저장했어요. 원하는 앱에서 첨부해 보내세요.');
+      return;
+    }
+    try {
+      await navigator.share(data);
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return;
+      setFeedback('공유 메뉴를 열지 못했어요. 이미지를 저장해서 보낼 수 있어요.');
+    }
+  }
+
   return (
-    <main className='min-h-screen w-full bg-white overflow-hidden'>
-      <section className='relative min-h-screen w-full flex flex-col items-center px-8 pt-20 pb-16'>
-        {/* 상단 체크 패턴 영역 */}
-        <div
-          className='absolute top-0 left-0 w-full h-16 bg-[#B9DDA3]'
-          style={{
-            backgroundImage: 'url(/bg_pattern.png)',
-            backgroundRepeat: 'repeat-x',
-            backgroundSize: 'auto 100%',
-          }}></div>
-        <div
-          className='absolute bottom-0 left-0 w-full h-16 bg-[#B9DDA3]'
-          style={{
-            backgroundImage: 'url(/bg_pattern.png)',
-            backgroundRepeat: 'repeat-x',
-            backgroundSize: 'auto 100%',
-          }}></div>
-
-        {/* 타이틀 */}
-        <header
-          className={clsx('text-center mb-8 text-36px', yclover.className)}>
-          <p className='text-[36px] text-[#1F3C88] mb-4'>{ilju} 일주의 당신</p>
-          <h1 className='text-[36px] text-[#1F3C88] -mt-4'>
-            2026 <span className='font-bold'>대박운세</span>는?
-          </h1>
+    <main className={`fortune-desk fortune-result-desk${onReset ? ' fortune-reveal' : ''}`}>
+      <div className='fortune-shell'>
+        <header className='fortune-masthead'>
+          <span>송송 점집</span>
+          <span>{FORTUNE_YEAR} 정미년</span>
         </header>
-
-        {/* 중앙 비주얼 영역 */}
-        <div className='relative flex justify-center items-center mb-12 w-[480px]'>
-          {/* 부스 안내 원형 배지 */}
-          <div className='absolute right-0 top-1/2 -translate-y-1/2 rotate-12'>
-            <div className='w-[220px] h-[220px] rounded-full bg-[#E57368] flex flex-col items-center justify-center text-white text-center'>
-              <p className='text-[40px] font-extrabold leading-none'>R11</p>
-              <p className='text-[18px] font-semibold mt-1'>송송문구</p>
-              <p className='text-[16px] mt-4 leading-snug'>
-                실물 부적
-                <br />
-                받아가세요
-              </p>
-            </div>
+        {onReset && (
+          <div className='fortune-ritual' aria-hidden='true'>
+            <div className='fortune-pouch'><span>福</span></div>
+            <div className='fortune-fold' />
           </div>
-
-          {/* 부적 카드 */}
-          <div className='relative mr-auto ml-0'>
-            <img
-              src={fortuneImg}
-              alt={fortune}
-              className='w-[290px] h-auto rotate-[-6deg]'
-            />
+        )}
+        <article className='fortune-ticket' aria-labelledby='fortune-result-title'>
+          <div className='fortune-ticket-art'>
+            <Image src={artworkUrl} width={614} height={1087} alt={`${fortune} 부적`} unoptimized />
           </div>
-        </div>
-
-        {/* 점괘 메시지 */}
-        <div className='text-center max-w-[720px] mb-16'>
-          <p className='text-[28px] leading-tight text-black whitespace-pre-wrap'>
-            {fortuneMessage}
-          </p>
-        </div>
-
-        {/* 하단 액션 */}
-        <footer className='flex items-center gap-12 text-[18px] text-gray-600 mb-5'>
-          <button className='flex items-center gap-2 hover:text-black transition cursor-pointer'>
-            <span className='block w-6'>
-              <MegaphoneIcon />
-            </span>
-            친구에게 공유하기
-          </button>
+          <div className='fortune-ticket-reading'>
+            <p className='fortune-eyebrow'>{ilju} 일주의 점괘</p>
+            <h1 id='fortune-result-title' className={`fortune-stamp ${yclover.className}`}>{fortune}</h1>
+            <p className='fortune-reading'>{message}</p>
+            <p className='fortune-ticket-note'>R11 송송문구 부스에서 실물 부적을 받아가세요.</p>
+            {onReset && <FortunePickup ilju={ilju} />}
+          </div>
+        </article>
+        <footer className='fortune-actions'>
           <button
+            className='fortune-button'
+            type='button'
+            disabled={!file && !imageError}
             onClick={() => {
-              setIlju('');
-            }}
-            className='flex items-center gap-2 hover:text-black transition cursor-pointer'>
-            <span className='block w-6'>
-              <ArrowUturnLeftIcon />
-            </span>
-            다시 해보기
+              if (file) downloadResultImage(file);
+              else {
+                setImageError(false);
+                setAttempt((value) => value + 1);
+              }
+            }}>
+            <ArrowDownTrayIcon aria-hidden='true' /> {imageError ? '이미지 다시 만들기' : '이미지 저장'}
           </button>
+          <button className='fortune-button fortune-button-outline' type='button' disabled={!file} onClick={shareImage}>
+            <ShareIcon aria-hidden='true' /> 이미지 공유
+          </button>
+          {onReset ? (
+            <button type='button' className='fortune-reset' onClick={onReset}>
+              <ArrowUturnLeftIcon aria-hidden='true' /> 다시 뽑기
+            </button>
+          ) : (
+            <Link href='/' className='fortune-reset'>
+              <ArrowUturnLeftIcon aria-hidden='true' /> 다시 뽑기
+            </Link>
+          )}
         </footer>
-      </section>
+        <p className='fortune-feedback' role='status'>
+          {imageError ? '결과 이미지를 만들지 못했어요.' : feedback}
+        </p>
+      </div>
     </main>
   );
 }
