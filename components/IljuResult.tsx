@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDownTrayIcon, ArrowUturnLeftIcon, ShareIcon } from '@heroicons/react/24/outline';
@@ -17,33 +17,8 @@ export default function IljuResult({ ilju, onReset }: { ilju: Ilju; onReset?: ()
   const colors = getFortuneColors(fortune);
   const imagePath = getResultImagePath(ilju);
   const imageName = getResultImageName(ilju, fortune);
-  const [shareFile, setShareFile] = useState<File>();
   const [feedback, setFeedback] = useState('');
   const [showInviteLink, setShowInviteLink] = useState(false);
-
-  useEffect(() => {
-    if (onReset || !navigator.share || !navigator.canShare || typeof File === 'undefined') return;
-    const abort = new AbortController();
-    fetch(imagePath, { signal: abort.signal })
-      .then(async (response) => {
-        if (!response.ok || !response.headers.get('Content-Type')?.startsWith('image/png')) return;
-        const blob = await response.blob();
-        const file = new File([blob], imageName, { type: 'image/png' });
-        if (!abort.signal.aborted && navigator.canShare({ files: [file] })) setShareFile(file);
-      })
-      .catch(() => { /* The direct download remains available. */ });
-    return () => abort.abort();
-  }, [imagePath, imageName, onReset]);
-
-  async function shareImage() {
-    if (!shareFile) return;
-    try {
-      await navigator.share({ files: [shareFile] });
-    } catch (error) {
-      if (error instanceof DOMException && error.name === 'AbortError') return;
-      setFeedback('공유 메뉴를 열지 못했어요. 이미지를 저장해서 보낼 수 있어요.');
-    }
-  }
 
   async function inviteFriend() {
     setFeedback('');
@@ -112,22 +87,15 @@ export default function IljuResult({ ilju, onReset }: { ilju: Ilju; onReset?: ()
             <a className='fortune-button fortune-save' href={imagePath} download={imageName}>
               <ArrowDownTrayIcon aria-hidden='true' /> 이미지 저장
             </a>
-            {shareFile && (
-              <button className='fortune-button fortune-button-outline' type='button' onClick={shareImage}>
-                <ShareIcon aria-hidden='true' /> 이미지 공유
-              </button>
-            )}
             {!onReset && (
               <button className='fortune-button fortune-button-outline' type='button' onClick={inviteFriend}>
                 <ShareIcon aria-hidden='true' /> 친구에게 추천
               </button>
             )}
-            {onReset ? (
+            {onReset && (
               <button type='button' className='fortune-reset' onClick={onReset}>
                 <ArrowUturnLeftIcon aria-hidden='true' /> 다시 뽑기
               </button>
-            ) : (
-              <Link href='/' className='fortune-reset'>나도 운세 뽑기</Link>
             )}
           </footer>
           <p className='fortune-feedback' role='status'>
@@ -136,7 +104,12 @@ export default function IljuResult({ ilju, onReset }: { ilju: Ilju; onReset?: ()
               <>친구에게 보낼 링크 <a href={FORTUNE_SITE_ORIGIN}>{FORTUNE_SITE_ORIGIN}</a></>
             )}
           </p>
-          <SongsongLogo />
+          {onReset ? <SongsongLogo /> : (
+            <Link href='/' className='mx-auto flex w-fit flex-col items-center gap-2 text-sm'>
+              <SongsongLogo />
+              <span className='underline underline-offset-4'>다시 뽑기</span>
+            </Link>
+          )}
         </div>
       </div>
     </main>
