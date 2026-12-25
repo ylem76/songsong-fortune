@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
 import { yclover } from '@/app/fonts';
 import { recordDraw } from '@/domain/fortune/draw-history';
@@ -103,7 +104,9 @@ export default function IljuSelector({ setIlju }: { setIlju: (ilju: Ilju) => voi
             </form>
           </div>
         </section>
-        <SongsongLogo />
+        <Link href='/stats' aria-label='송송문구 로고 — 운세 뽑기 통계 보기' className='block w-fit mx-auto rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4'>
+          <SongsongLogo />
+        </Link>
       </div>
       <div className='fortune-marquee fortune-marquee-bottom' aria-label='나의 새해 운세는? 지금 바로 뽑아보세요'>
         <div className='fortune-marquee-track' aria-hidden='true'>
