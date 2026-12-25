@@ -104,12 +104,9 @@ export default function IljuSelector({ setIlju }: { setIlju: (ilju: Ilju) => voi
             </form>
           </div>
         </section>
-        <div className='mt-4 flex justify-center'>
-          <Link href='/stats' className='rounded-full border border-[#25372a]/30 bg-[#fffdf4]/90 px-4 py-2 text-sm font-semibold text-[#25372a] underline underline-offset-4'>
-            운세 뽑기 통계 · CSV 백업
-          </Link>
-        </div>
-        <SongsongLogo />
+        <Link href='/stats' aria-label='송송문구 로고 — 운세 뽑기 통계 보기' className='block w-fit mx-auto rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4'>
+          <SongsongLogo />
+        </Link>
       </div>
       <div className='fortune-marquee fortune-marquee-bottom' aria-label='나의 새해 운세는? 지금 바로 뽑아보세요'>
         <div className='fortune-marquee-track' aria-hidden='true'>
