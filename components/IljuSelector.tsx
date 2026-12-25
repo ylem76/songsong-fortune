@@ -36,7 +36,14 @@ export default function IljuSelector({ setIlju }: { setIlju: (ilju: Ilju) => voi
   }
 
   return (
-    <main className={`fortune-desk ${theme.desk}`}>
+    <main className={`fortune-desk fortune-cta-desk ${theme.desk}`}>
+      <div className='fortune-marquee fortune-marquee-top' aria-label='2027 신년운세 무료로 보고 가세요'>
+        <div className='fortune-marquee-track' aria-hidden='true'>
+          {Array.from({ length: 4 }, (_, index) => (
+            <span key={index}>✦ 2027 신년운세 무료 ✦ 무료로 보고 가세요 ✦</span>
+          ))}
+        </div>
+      </div>
       <link rel='preload' as='image' href='/images/fortune-pouch.webp' />
       <div className='fortune-shell'>
         <section className='fortune-spread'>
@@ -97,6 +104,13 @@ export default function IljuSelector({ setIlju }: { setIlju: (ilju: Ilju) => voi
           </div>
         </section>
         <SongsongLogo />
+      </div>
+      <div className='fortune-marquee fortune-marquee-bottom' aria-label='나의 새해 운세는? 지금 바로 뽑아보세요'>
+        <div className='fortune-marquee-track' aria-hidden='true'>
+          {Array.from({ length: 4 }, (_, index) => (
+            <span key={index}>🍀 나의 새해 운세는? ✦ 지금 바로 뽑아보세요! ✦</span>
+          ))}
+        </div>
       </div>
     </main>
   );

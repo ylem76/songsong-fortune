@@ -273,3 +273,47 @@ body {
   .fortune-kiosk-result .fortune-ticket-art img { width: min(100%, 225px); }
   .fortune-kiosk-result .fortune-pickup-panel img { width: min(100%, 290px); }
 }
+
+/* Intro-only call-to-action marquees */
+.fortune-cta-desk {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(70px, 9vw, 104px);
+}
+.fortune-marquee {
+  position: absolute;
+  inset-inline: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  height: clamp(42px, 5.5vw, 60px);
+  color: #fffdf4;
+  background: #a63b31;
+  font-weight: 800;
+  font-size: clamp(1rem, 2.3vw, 1.6rem);
+  white-space: nowrap;
+  z-index: 2;
+}
+.fortune-marquee-top { top: 0; }
+.fortune-marquee-bottom { bottom: 0; background: #253e31; }
+.fortune-marquee-track {
+  display: flex;
+  width: max-content;
+  flex: none;
+  animation: fortune-marquee-scroll 26s linear infinite;
+}
+.fortune-marquee-bottom .fortune-marquee-track {
+  animation-direction: reverse;
+  animation-duration: 32s;
+}
+.fortune-marquee-track > span {
+  display: inline-block;
+  flex: none;
+  padding-inline: 1.4rem;
+}
+@keyframes fortune-marquee-scroll {
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fortune-marquee-track { animation: none; }
+}
